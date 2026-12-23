@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Horario">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<title>Horario</title>
+<style>
+  :root{--bg:#fff;--fg:#1d2230;--muted:#6b7280;--line:#dfe3ea;--today:#fff6d6;--accent:#1e7be0}
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#111319;--fg:#eef0f5;--muted:#9aa1ae;--line:#2b2f3a;--today:#332c12;--accent:#5aa9ff}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 16px) env(safe-area-inset-left)}
+  header{padding:14px 14px 10px;border-top:3px solid var(--accent)}
+  h1{font-size:18px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line)}
+  table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top}
+  th{font-size:14px;padding:10px 4px;font-weight:600}
+  th small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+  .hora{position:sticky;left:0;z-index:2;background:var(--bg);width:52px;font-size:12px;color:var(--muted);text-align:center;padding:10px 2px}
+  td{padding:4px}
+  .today{background:var(--today)}
+  th.today{box-shadow:inset 0 -3px 0 var(--accent);color:var(--accent)}
+  .clase{border-radius:10px;padding:8px;font-size:12.5px;line-height:1.4;color:#1d2230}
+  .clase b{display:block;font-size:13px;text-transform:uppercase}
+  .clase i{display:block}
+  .clase strong{display:block}
+  /* COLORES: para un curso nuevo usa uno de estos nombres */
+  .azul{background:#b4cdfa} .gris{background:#d2d4d8} .rosa{background:#f7b4ae}
+  .verde{background:#b9e8c6} .naranja{background:#ffc89a} .celeste{background:#bfe6ee}
+  ul{list-style:none;padding:14px;font-size:14px}
+  li{display:flex;align-items:center;gap:8px;padding:5px 0}
+  li em{width:14px;height:14px;border-radius:4px;flex:none}
+  li span{margin-left:auto;color:var(--muted);white-space:nowrap}
+  .total{font-weight:700;border-top:1px solid var(--line);margin-top:4px;padding-top:9px}
+  .nota{padding:0 14px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<!--
+  CÓMO EDITAR (solo cambia el texto, no borres los signos < >)
+
+  * Cambiar aula, docente u hora: busca el texto y reemplázalo.
+  * Agregar una clase: copia este bloque y pégalo entre <td> y </td>
+    de la fila (hora) y el día que quieras:
+
+      <div class="clase verde">
+        <b>Nombre del curso</b>
+        <strong>NRC: 00000</strong>
+        2:00 pm - 3:30 pm<br>
+        Aula - A101
+        <i>Apellidos, Nombres</i>
+      </div>
+
+  * Quitar una clase: borra desde <div class="clase ..."> hasta su </div>.
+  * Hora nueva: copia una FILA completa (desde <tr> hasta </tr>), pégala en orden
+    y cambia la hora.
+  * Si usas un día que se ve angosto (viernes a domingo), cambia su 62px por 148px
+    en <colgroup>.
+  * Al final, actualiza el periodo, la lista de cursos y el total de créditos.
+-->
+
+<header>
+  <h1>Horario <span>202700 - Bloque A</span></h1>
+  <p class="sub">Semana 1 desde el 4/01/2027</p>
+</header>
+
+<div class="scroll">
+<table id="tabla">
+  <colgroup><col style="width:52px"><col style="width:62px"><col style="width:148px"><col style="width:148px"><col style="width:148px"><col style="width:62px"><col style="width:62px"><col style="width:62px"></colgroup>
+  <tr><th class="hora">Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Vie</th><th>Sáb</th><th>Dom</th></tr>
+
+  <!-- ============ FILA 10:20 am ============ -->
+  <tr>
+    <th class="hora">10:20<br>am</th>
+    <!-- LUNES -->
+    <td></td>
+    <!-- MARTES -->
+    <td>
+      <div class="clase azul">
+        <b>Simulación</b>
+        <strong>NRC: 19158</strong>
+        10:20 am - 11:49 am<br>
+        Aula - I603
+        <i>Chávez Castillo, Rodolfo Antonio</i>
+      </div>
+    </td>
+    <!-- MIÉRCOLES -->
+    <td>
+      <div class="clase azul">
+        <b>Simulación</b>
+        <strong>NRC: 19158</strong>
+        10:20 am - 11:49 am<br>
+        Aula - I602
+        <i>Chávez Castillo, Rodolfo Antonio</i>
+      </div>
+    </td>
+    <!-- JUEVES -->
+    <td>
+      <div class="clase azul">
+        <b>Simulación</b>
+        <strong>NRC: 19158</strong>
+        10:20 am - 11:49 am<br>
+        Aula - E201
+        <i>Chávez Castillo, Rodolfo Antonio</i>
+      </div>
+    </td>
+    <!-- VIERNES -->
+    <td></td>
+    <!-- SÁBADO -->
+    <td></td>
+    <!-- DOMINGO -->
+    <td></td>
+  </tr>
+
+  <!-- ============ FILA 12:00 pm ============ -->
+  <tr>
+    <th class="hora">12:00<br>pm</th>
+    <!-- LUNES -->
+    <td></td>
+    <!-- MARTES -->
+    <td>
+      <div class="clase azul">
+        <b>Simulación</b>
+        <strong>NRC: 19158</strong>
+        12:00 pm - 1:29 pm<br>
+        Aula - I603
+        <i>Chávez Castillo, Rodolfo Antonio</i>
+      </div>
+    </td>
+    <!-- MIÉRCOLES -->
+    <td>
+      <div class="clase azul">
+        <b>Simulación</b>
+        <strong>NRC: 19158</strong>
+        12:00 pm - 1:29 pm<br>
+        Aula - I602
+        <i>Chávez Castillo, Rodolfo Antonio</i>
+      </div>
+    </td>
+    <!-- JUEVES -->
+    <td>
+      <div class="clase azul">
+        <b>Simulación</b>
+        <strong>NRC: 19158</strong>
+        12:00 pm - 1:29 pm<br>
+        Aula - E201
+        <i>Chávez Castillo, Rodolfo Antonio</i>
+      </div>
+    </td>
+    <!-- VIERNES -->
+    <td></td>
+    <!-- SÁBADO -->
+    <td></td>
+    <!-- DOMINGO -->
+    <td></td>
+  </tr>
+
+  <!-- ============ FILA 7:00 pm ============ -->
+  <tr>
+    <th class="hora">7:00<br>pm</th>
+    <!-- LUNES -->
+    <td></td>
+    <!-- MARTES -->
+    <td>
+      <div class="clase gris">
+        <b>Conversation Class</b>
+        <strong>NRC: 20049</strong>
+        7:00 pm - 9:59 pm<br>
+        Aula - Sala Meet
+        <i>Flores Mucha, Juselly Leslie</i>
+      </div>
+    </td>
+    <!-- MIÉRCOLES -->
+    <td></td>
+    <!-- JUEVES -->
+    <td></td>
+    <!-- VIERNES -->
+    <td></td>
+    <!-- SÁBADO -->
+    <td></td>
+    <!-- DOMINGO -->
+    <td></td>
+  </tr>
+</table>
+</div>
+
+<!-- LISTA DE CURSOS Y CRÉDITOS -->
+<ul>
+  <li><em class="azul"></em>Simulación · 19158<span>4 créd.</span></li>
+  <li><em class="gris"></em>Conversation Class · 20049<span>3 créd.</span></li>
+  <li class="total">Total<span>7 créd.</span></li>
+</ul>
+
+<script>
+// Resalta el día actual. No necesitas tocar esto.
+const dia = (new Date().getDay() + 6) % 7 + 1;   // 1 = lunes
+document.querySelectorAll("#tabla tr").forEach(fila => fila.children[dia].classList.add("today"));
+const hoy = document.querySelector("th.today");
+document.querySelector(".scroll").scrollLeft = hoy.offsetLeft - 52;
+</script>
+</body>
+</html>
